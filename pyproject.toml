@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "genedecision"
-version = "0.1.0"
+version = "1.0.0"
 readme = "README.md"
 license = {file = "LICENSE"}
 description = "Structured biomedical candidate-gene decision support"
@@ -12,6 +12,9 @@ requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2,<3",
 ]
+
+[project.scripts]
+genedecision = "genedecision.workbench.__main__:main"
 
 [project.optional-dependencies]
 openai = [

@@ -189,10 +189,10 @@ class NumericEvaluationResult(Declaration):
 
     @model_validator(mode="after")
     def replay_internal_structure(self):
-        audit = _deep_validate(MeasurementAuditResult, self.measurement_audit)
-        condition = _deep_validate(NumericCondition, self.condition)
-        context = _deep_validate(NumericContext, self.context) if self.context is not None else None
-        rows = tuple(_deep_validate(NumericRowResult, r) for r in self.rows)
+        # Field validation handles mixed mappings and existing model instances.
+        # Still recompute every comparison and its applicable QC declarations.
+        audit, condition, context = self.measurement_audit, self.condition, self.context
+        rows = self.rows
         _validate_inputs(audit, condition, context)
         if rows != _evaluate_rows(audit, condition, context):
             raise ValueError("NUMERIC_RESULT_REPLAY_MISMATCH")

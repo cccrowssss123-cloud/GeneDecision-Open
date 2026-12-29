@@ -16,7 +16,9 @@ Name = Annotated[str, Field(strict=True, min_length=1)]
 
 
 class StructuralModel(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    # Structural models may arrive inside a mapping as existing model instances.
+    # Revalidate those instances too, including copied or constructed locators.
+    model_config = ConfigDict(extra="forbid", frozen=True, hide_input_in_errors=True, revalidate_instances="always")
 
 
 class DatasetType(StrEnum):

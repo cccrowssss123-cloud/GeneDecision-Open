@@ -6,7 +6,6 @@ from typing import Annotated, Literal
 
 from pydantic import Field, ValidationInfo, field_validator, model_validator
 
-from .categories import _deep_validate
 from .category_contracts import SourceBinding
 from .contracts import Declaration, Digest, Text
 from .measurement_contracts import MeasurementPolicy, RawText
@@ -106,9 +105,7 @@ class QCDeclaration(NumericDeclaration):
 
     @model_validator(mode="after")
     def validate_scope(self):
-        # Legacy RowLocator instances must not bypass strict int fields, even
-        # through direct public model validation with mixed models/dictionaries.
-        locators = tuple(_deep_validate(RowLocator, x) for x in self.locators)
+        locators = self.locators
         if (self.scope == "ROWS") != bool(locators):
             raise ValueError("NUMERIC_QC_SCOPE_CONFLICT")
         for values in (self.source_record_ids, self.measurement_ids, locators):
