@@ -484,13 +484,10 @@ def evaluate_categories(
 
 
 def _deep_validate(model, payload):
-    # A Mapping can embed legacy model instances just as a top-level model can.
-    # The first pass checks the outer type/structure; rebuilding every field
-    # forces the second pass to validate all nested legacy model declarations.
-    # Suppress serialization warnings from unvalidated model_copy values: the
-    # public boundary must report only its fixed error, never those values.
-    validated = model.model_validate(payload)
-    return model.model_validate(validated.model_dump(mode="python", warnings=False))
+    # All Discovery models revalidate instances recursively, including structural
+    # rows/locators embedded in mappings. Serializing and rebuilding the entire
+    # audit again here would hold a second full-table object graph in memory.
+    return model.model_validate(payload)
 
 
 def _evaluate(identifiers, annotation_reference, conditions, mapping_reference, validation_level):

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>GeneDecision · 本地工作台</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="common.js"></script>
+  <script defer src="discovery.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body spellcheck="false">
+  <div id="app"><div class="splash"><img src="mark.svg" width="44" alt="">正在打开本地工作台…</div></div>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="messages" role="status" aria-live="polite"></div>
+  <div id="pending" hidden><span class="spinner"></span><span id="pending-text"></span></div>
+  <noscript>请启用本地脚本后重新打开 GeneDecision。</noscript>
+</body>
+</html>

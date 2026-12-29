@@ -178,9 +178,9 @@ class MeasurementAuditResult(Declaration):
 
     @model_validator(mode="after")
     def consistent_capture(self):
-        # Revalidate legacy nested instances even in a mixed model/Mapping input.
-        identifiers = _deep_validate(IdentifierInspection, self.identifiers)
-        rows = tuple(_deep_validate(MeasurementAuditRow, row) for row in self.rows)
+        # Nested instances have been revalidated by the field schemas. Replay
+        # the lexical decisions and compare counts, binding and digest below.
+        identifiers, rows = self.identifiers, self.rows
         _check_binding(identifiers.column_contract, self.audit_contract)
         if self.input_binding != _binding(identifiers) or self.audit_contract_sha256 != self.audit_contract.content_sha256:
             raise ValueError("MEASUREMENT_INPUT_BINDING_CONFLICT")

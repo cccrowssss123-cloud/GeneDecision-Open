@@ -133,7 +133,7 @@ class DiscoveryRun(Declaration):
 
     @model_validator(mode="after")
     def validate_consistency(self):
-        identifiers = _deep_validate(IdentifierInspection, self.identifiers)
+        identifiers = self.identifiers
         category, numeric, reference = self.category_evaluation, self.numeric_evaluation, self.mapping_reference
         _check_combination(category is not None, numeric is not None, self.combine)
         if identifiers.reference_supplied != (reference is not None):
@@ -160,9 +160,6 @@ class DiscoveryRun(Declaration):
         if len(self.observations) != len(identifiers.identifiers):
             raise ValueError("DISCOVERY_ROW_COUNT_MISMATCH")
         for i, (record, row) in enumerate(zip(identifiers.identifiers, self.observations)):
-            # RowLocator predates revalidate_instances; a copied bool/float can
-            # compare equal to the expected integer without being valid.
-            _deep_validate(RowLocator, row.locator)
             if len(row.raw_cells) != len(columns) or row.raw_cells[gene_index] != record.raw_identifier:
                 raise ValueError("DISCOVERY_RAW_IDENTIFIER_OR_WIDTH_MISMATCH")
             if numeric is not None and any(row.raw_cells[index[cell.column]] != cell.raw_value
@@ -172,9 +169,6 @@ class DiscoveryRun(Declaration):
                                     numeric.rows[i].truth if numeric is not None else None, self.combine, reference)
             if row != expected:
                 raise ValueError("DISCOVERY_OBSERVATION_MISMATCH")
-        for candidate in self.candidates:
-            for locator in (*candidate.matching_rows, *candidate.observed_rows):
-                _deep_validate(RowLocator, locator)
         if self.candidates != _aggregate(self.observations):
             raise ValueError("DISCOVERY_CANDIDATE_AGGREGATION_MISMATCH")
         if self.run_id != DatasetManifest.content_digest(self.identity_payload()):
